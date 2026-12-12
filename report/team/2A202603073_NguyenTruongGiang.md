@@ -30,8 +30,11 @@ Phụ trách gán nhãn cuboid 3D (Phase 1) và nối Track/gán `gid` (Phase 2)
     - Bổ sung keyframe frame 7 cho `gid=3` với `occluded=true` (xác nhận trực tiếp 9 điểm LiDAR `< 10` và thấy một phần đầu xe sau cyclist trên RGB `frame_07.jpg`), đóng lỗi `chỉ người 2 gán` tại frame gối 7.
     - Chỉnh `gid=16` và `gid=15` ở frame 7 từ chiều cao nổi đáy (`1,313 m` / `1,303 m`) về chiều cao thực chạm vỉa hè (`1,730 m` / `1,740 m`), đóng lỗi `gid=16` với Khôi và đề nghị Khôi khôi phục `gid=15` tương tự để đóng đồng thời chênh lệch frame 3 và frame 7.
     - Xác nhận xử lý `Occluded` cho `gid=12` tại frame 9 (3 điểm sau thân cây) và `Outside` tại frame rời vùng/khúc (`gid=9` F9, `gid=8` F10, `gid=18` F11, các Track còn lại F12).
-  - Thực hiện vai trò **Giữ sổ ID (`SO_ID.csv`)** rà soát `nop_bai/p2/1.json` (Quang: 17/17 `gid` và lớp khớp sổ, `gid=4` đã sửa xong sang `Car` cả F0–3) và `nop_bai/p2/2.json` (Khôi: 17/17 `gid` và lớp trong F3–7 khớp sổ; ghi nhận các mục tồn đọng gồm 222 Shape P1 rỗng `gid` ngoài khúc, thiếu `Outside` tại F8, `gid=15` cao 1,303 m và `gid=12` F4 chỉ có 3 điểm thô vào `KIEM_CHEO.md`).
-  - Kiểm chéo Phase 2 khúc STT 4 (`3 → 4`) và rà `gid` toàn bộ 5 thành viên: chờ STT 4 đẩy `nop_bai/p2/4.json` và STT 5 đẩy `nop_bai/p2/5.json` lên repo.
+  - Thực hiện vai trò **Giữ sổ ID (`SO_ID.csv`)** và đối chiếu chốt toàn nhóm trên các bản P2 hiện có:
+    - `p2/1.json` (Quang, F0–3): 17/17 `gid` và lớp khớp `SO_ID.csv` (`gid=4` đã sửa sang `Car` cả F0–3; `gid=6` đã đồng bộ dài `2,351 m`).
+    - `p2/2.json` (Khôi, F3–7): 17/17 `gid` và lớp trong F3–7 khớp `SO_ID.csv`; đã chốt 2 điểm cuối frame 7 bằng bằng chứng LiDAR trực tiếp (`gid=15` giữ chiều cao thật chạm vỉa hè `1,74–1,777 m` thay vì `1,303 m`; `gid=3` giữ `Occluded=true` do có đúng 9 điểm LiDAR trên xe `< 10`), đồng thời giữ nguyên `nop_bai/p2/3.json` (SHA-256 `4fa24362...`) vì đã khớp kết quả chốt.
+    - `p2/4.json` và `report/qc/manh_task49_sau_kiem_cheo.json` (Mạnh, F11–16): đã kiểm lại 9 phát hiện P1 (đóng 1 mục `truncated`/`occlusion` của `gid=1`, 8 mục còn mở); tệp hiện vẫn là 66 Shape chưa có `gid`/Track và thiếu `nop_bai/p2/goc/4.json` — tiếp tục chờ Mạnh hoàn thiện P2 để kiểm chéo Tracking `3 → 4`.
+    - `p2/5.json` (Thường, F16–24): 17/17 Track khớp `gid` và lớp với `SO_ID.csv`; đã kiểm ảnh RGB `frame_16.jpg` và ghi nhận cả 7 Track bổ sung (`gid=1`, `gid=7–12`, `QUYET_DINH.md` #7) đều đã ra ngoài khung hình camera để nhóm xem xét theo `GUIDELINE.md` §1.
 
 ## 4. Bằng chứng
 
