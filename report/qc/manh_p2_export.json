@@ -1,0 +1,57 @@
+{
+  "exported_at": "2026-12-13T09:45:16.385855+07:00",
+  "source_task": 51,
+  "source_job": 54,
+  "source_name": "P2_Manh",
+  "source_url": "http://localhost:8080/tasks/51/jobs/54",
+  "tracks": 13,
+  "shapes": 0,
+  "visible_keyframes": 66,
+  "visible_frames": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "visible_counts_by_frame": {
+    "11": 13,
+    "12": 13,
+    "13": 12,
+    "14": 10,
+    "15": 10,
+    "16": 8
+  },
+  "outside_keyframes": 13,
+  "gids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+  ],
+  "annotations_sha256": "37a330a4950583f83f68f976594a6b77bce98f2781dcd4ea68cfd3ccbd972c89",
+  "matches_saved_CVAT": true,
+  "geometry_and_attributes_verified": true,
+  "original_strategy": "replace_known_pretracking_draft",
+  "previous_original_sha256": "881042c1fa36fc094f6138ef68461f47132115b2867dd9c65a47b2a4ba999272",
+  "previous_original_was_pretracking_draft": true,
+  "peer_review_confirmed": false,
+  "note": "First tracking export before P2 peer review. The prior original was a known pre-tracking draft retained in Git history at commit 9e1c696 and in a local backup.",
+  "merge_operation": "Grouped existing cuboids by the existing team gid, using CVAT Merge semantics; preserved visible geometry and attributes.",
+  "project_structure_check": {
+    "command": "python -X utf8 tools/kiem_tra.py --phase 2 --so-nguoi 5",
+    "errors": 1,
+    "warnings": 0,
+    "remaining_issue": "Missing nop_bai/p2/nhom.json; team merge pending"
+  }
+}
