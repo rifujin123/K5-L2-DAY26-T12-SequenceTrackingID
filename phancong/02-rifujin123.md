@@ -30,20 +30,23 @@ Nhóm đã thống nhất cách gán và quyết định không gán thử frame
 
 - [x] Dùng task P2 được tạo từ kết quả Phase 1 đã chốt; xử lý riêng frame 3–7.
 - [x] Đã tạo 17 Track cho đoạn 3–7 và điền `gid`; tính đúng đắn và trạng thái của từng Track còn được kiểm tra ở các mục dưới.
-- [x] Dùng `gid` nguyên dương theo sổ chung; đối chiếu dữ liệu cho thấy frame 3 khớp 17/17 `gid` với Quang và frame 7 khớp 16 `gid` chung với Giang. Xe `gid=3` tại frame 7 còn cần xác nhận trạng thái.
-- [ ] Cùng Quang chốt 11 cặp lệch kích thước ở frame 3; cùng Giang chốt kích thước `gid=16` tại frame 7. Sửa P2 nếu cần.
-- [ ] Rà `gid=3` tại frame 7 và `gid=12` tại frame 4 trên ảnh/point cloud; xác định đúng box, số điểm và trạng thái che khuất theo guideline.
+- [x] Dùng `gid` nguyên dương theo sổ chung; frame 3 và frame 7 đều khớp 17/17 `gid` và lớp với bản P2 hiện tại của Quang và Giang.
+- [x] Theo kết quả Giang gửi, sửa `gid=15` thành 0,786 × 0,644 × 1,777 m và đặt đáy frame 7 z=−1,75 m; bật `Occluded` cho `gid=3` frame 7. Đã xuất bản làm việc và giữ bản gốc.
+- [ ] Cùng Quang chốt 9 cặp còn lệch kích thước trên 15% ở frame 3: `gid=4, 7–11, 13, 14, 17`.
+- [x] Xem hình chiếu `gid=12` frame 3–5; box frame 4 chứa 3 điểm thô. Đã tạm bật `Occluded` frame 4 theo cách xử lý cùng vật ở frame 9, giữ nguyên hình học và trạng thái frame 3/5.
+- [ ] Xác nhận ảnh/point cloud cho `gid=12` frame 4, gồm danh tính và nguyên nhân thưa điểm; số điểm thô không tự chứng minh mức che khuất.
 - [ ] Tua `Color by → Instance` đoạn 3–7, kiểm từng vật giữ đúng ID và kiểm tra `Occluded`/`Outside` khi cần.
+- [ ] Kiểm tra với Giang `gid=10/11`: ở frame 7 bản Giang lưu hai vật dưới dạng Shape riêng, cần xác nhận trạng thái và tính liên tục Track ở chỗ nối.
 - [x] Đã xuất `nop_bai/p2/2.json` và bản gốc trước kiểm chéo `nop_bai/p2/goc/2.json`; sau khi sửa thêm, xuất lại bản làm việc và giữ nguyên bản gốc.
 
-  Đã lưu bản P2 trước kiểm chéo tại `goc/2.json`. Đã bổ sung keyframe hai xe `gid=1`, `gid=2` từ P1; frame 7 có 16 vật chung với P2 của Giang, cùng lớp và `gid`, còn `gid=16` lệch kích thước quá 15%. Đã trả `gid=5` và `gid=16` về hình học P2 ban đầu sau khi đồng bộ kích thước làm giảm mạnh số điểm trong hộp. Xe `gid=3` còn hiện ở frame 4–7; Khôi xác nhận xe còn nhìn thấy một phần và có ít nhất 10 điểm ở frame 7, cần làm rõ khác biệt với phép đếm thô. Frame 3 hiện còn 11 cặp lệch kích thước trên 15% so với Quang. `gid=12` frame 4 chỉ chứa 3 điểm thô trong box; cần kiểm tra thực tế.
+  Bản gốc `goc/2.json` giữ nguyên. Sau cập nhật, frame 7 có 17 `gid` chung với Giang, cùng lớp và không còn cặp lệch kích thước trên 15%; `gid=3` cùng bật `Occluded`. Frame 3 còn 9 cặp lệch kích thước trên 15% so với Quang. `gid=12` frame 4 đã tạm bật `Occluded`; việc xác nhận thực tế còn mở.
 - [x] Kiểm chéo dữ liệu Phase 2 của Giang và ghi kết quả vào `report/qc/kiem_cheo_p2_khoi_giang.md` và `KIEM_CHEO.md`.
 - [ ] Gửi các phát hiện kiểm chéo cho Giang và QC; đối chiếu thực tế, theo dõi chủ khúc xác nhận hoặc sửa.
 
 ### Hoàn tất cá nhân
 
-- [x] Đã có tệp báo cáo cá nhân theo đường dẫn ở đầu phiếu.
-- [ ] Tự hoàn thiện báo cáo cá nhân: xác nhận đóng góp, bổ sung Phase 2, bằng chứng và tự đánh giá thực tế.
+- [x] Đã soạn báo cáo cá nhân theo mẫu, cập nhật đóng góp Phase 1–2, bằng chứng, bài học và các việc còn mở; ghi rõ phần trợ lý hỗ trợ.
+- [ ] Khôi xem lại và xác nhận báo cáo phản ánh đúng đóng góp, bài học và tình trạng thực tế trước khi nộp.
 - [ ] Sau khi xử lý kiểm chéo, xuất lại bản làm việc nếu có thay đổi, commit và push các tệp phụ trách; giữ nguyên bản gốc trong `goc/`.
 - [ ] Khi nhóm hoàn tất và push bài cuối, tự nộp link repo lên LMS.
 

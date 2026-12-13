@@ -142,7 +142,7 @@ Khôi gửi kết quả 17 cặp khớp lớp/gid, 11 cặp lệch kích thướ
 | 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 11 / Pedestrian | Quang 0.857 × 0.644 × 1.706 m; Khôi đề xuất 0.522 × 0.523 × 1.874 m; lệch >15% ít nhất một chiều | Chờ chốt kích thước sau rà camera/point cloud |
 | 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 13 / Pedestrian | Quang 0.786 × 0.644 × 1.777 m; Khôi đề xuất 0.491 × 0.635 × 1.669 m; lệch >15% ít nhất một chiều | Chờ chốt kích thước sau rà camera/point cloud |
 | 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 14 / Pedestrian | Quang 0.786 × 0.644 × 1.777 m; Khôi đề xuất 0.573 × 0.634 × 1.669 m; lệch >15% ít nhất một chiều | Chờ chốt kích thước sau rà camera/point cloud |
-| 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 15 / Pedestrian | Quang 0.786 × 0.644 × 1.777 m; Khôi đề xuất 0.843 × 0.760 × 1.303 m; lệch >15% ít nhất một chiều | Chờ chốt kích thước sau rà camera/point cloud |
+| 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 15 / Pedestrian | Quang 0.786 × 0.644 × 1.777 m; trước sửa Khôi 0.843 × 0.760 × 1.303 m | Khôi đã khôi phục 0.786 × 0.644 × 1.777 m theo chốt với Giang; hai bản không còn lệch kích thước ở frame 3 |
 | 2 | 2 → 1 (bảng Khôi gửi) | 3 | gid 17 / Pedestrian | Quang 0.786 × 0.644 × 1.777 m; Khôi đề xuất 0.472 × 0.628 × 1.648 m; lệch >15% ít nhất một chiều | Chờ chốt kích thước sau rà camera/point cloud |
 
 Car gid=4: đáy Quang frame 3 tính từ dữ liệu là −1,569841 m; Khôi báo −1,751 m. Không tự dùng số phía Khôi làm mặt đường. Cyclist gid=6 đã dùng bộ 2,351 × 0,573 × 1,926 m trong bản làm việc, giữ đáy từng keyframe. Sai khác kích thước lớn nhất so với số đầy đủ của Khôi khoảng 0,078%; chưa coi là đã sửa đúng cao độ.
@@ -159,3 +159,34 @@ Sau đồng bộ main `77f4008`, kiểm lại JSON Khôi–Giang tại frame 7 c
 Theo yêu cầu Khôi, trợ lý đã rà dữ liệu P2 của Quang và ghi kết quả tại `report/qc/kiem_cheo_p2_thuong_quang.md`. Cần Quang xác nhận lớp của `gid=4` ở frame 0–2 và cùng Khôi đối chiếu 11 chênh lệch kích thước ở frame gối 3. Chưa có xác nhận đã thông báo hoặc đã sửa; lượt rà dữ liệu không thay thế kiểm trực quan của thành viên.
 
 Cập nhật sau khi nhận sàng lọc STT5: các nhận xét dùng hash `02d417...` là trước sửa Cyclist Quang. Bản Quang hiện tại hash `978eff...` đã dài 2,351 m cho gid 6 và còn 10 chênh lệch kích thước với Khôi; lớp gid 4 ở toàn Track vẫn là Car theo lần sửa ID/lớp đã ghi nhận. Phần xác nhận trực quan cuối giữ trạng thái riêng.
+
+Sàng lọc dữ liệu bổ sung trên bản Quang hash `978eff...` thấy tâm y Car `gid=3` thay đổi từ 5,376 m ở frame 2 sang 6,282 m ở frame 3, dù sổ ID mô tả xe đỗ. Đã quan sát task 68 và ảnh RGB: xe phía sau xe đỗ gần hơn chỉ lộ một phần, trong khi `occlusion=0`; cần Quang rà lại tâm, điểm thuộc xe và mức che khuất. Chưa kết luận box sai hoặc thay đổi annotation. Chi tiết và giới hạn phép đếm tại [rà P2 Quang](report/qc/kiem_cheo_p2_thuong_quang.md).
+
+Rà thêm Car `gid=4` tại frame 3: có 41 điểm LiDAR thô trong dải rộng 0–0,4 m sát ngoài một cạnh rộng box Quang, trong cùng phạm vi chiều dài và phía trên đáy ít nhất 0,2 m. Điểm có thể thuộc môi trường/vật khác; cần Quang và Khôi xác nhận trên ảnh, Top/Front và Side trước khi quyết định chỉnh tâm hay kích thước. Chi tiết phép đếm trong cùng biên bản.
+
+## P2 Khôi cập nhật theo kết quả Giang — frame 7
+
+Theo xác nhận Giang gửi và yêu cầu của Khôi, task CVAT 65 đã được cập nhật và xuất lại `nop_bai/p2/2.json` SHA-256 `67a67f3a33a531f26a0dacfc1e5e83479fd415006c3415d0bab313d067cbdf61`:
+
+- `gid=15`: cả Track có kích thước 0,785605 × 0,643979 × 1,777236 m; giữ đáy cũ ở frame 3–6 và đặt đáy frame 7 bằng −1,75 m theo kết quả Giang. Frame 3 không còn lệch kích thước quá 15% với Quang.
+- `gid=3`: bật `Occluded` tại frame 7. Đã tạo keyframe frame 8 trả cờ về trạng thái trước sửa, tránh kéo cờ mới sang các frame sau trong task Khôi.
+- Tại frame 7, hai bản Khôi/Giang có 17 `gid` chung, cùng lớp, không có cặp lệch kích thước quá 15%; cả hai bật `Occluded` cho `gid=3`. `gid=15` của Giang vẫn có kích thước 0,780 × 0,660 × 1,740 m, gần với bản Khôi chứ không trùng tuyệt đối; đáy hai bản đều z=−1,75 m.
+- Frame 3 còn 9 cặp lệch kích thước trên 15% với bản Quang: `gid=4, 7, 8, 9, 10, 11, 13, 14, 17`. Bản gốc `nop_bai/p2/goc/2.json` giữ nguyên SHA-256 `fb49e80eeb9616dc71364903390286956802b69d10239b6aa254716308ed6966`; `nop_bai/p2/3.json` giữ nguyên SHA-256 `4fa24362450b7c15c9ac58c17441b0a76e7c36cd1816d250dd198e7cbac4558f`.
+
+## P2 STT5 — rà cờ che khuất frame 16–17
+
+Theo yêu cầu Khôi hoàn tất phần Thường, trợ lý đối chiếu ảnh RGB và PCD frame 16–17: hai người ở mép trái còn thấy một phần; box `gid=13/14` chứa lần lượt 90/74 điểm thô ở frame 16 và 87/46 điểm ở frame 17. Trước sửa cả bốn keyframe bật cờ Track `Occluded`, dù thuộc tính `occlusion=0`.
+
+Đã bỏ cờ Track `Occluded` tại bốn keyframe trên task 67 và xuất lại `nop_bai/p2/5.json` SHA-256 `a43a7884d95615baec91bd2af28b38fb34f5556a210eafbb0dcd8399758aed78`. Hình học, các thuộc tính khác và bảy Track Khôi yêu cầu giữ không đổi; bản gốc `goc/5.json` giữ nguyên. Frame 18–20 và các chênh lệch frame gối vẫn cần nhóm xác nhận; chi tiết tại [biên bản task 67](report/qc/p2_5_kiem_tra_sau_cap_nhat.md).
+
+Theo chỉ dẫn tiếp theo của Khôi giao trợ lý tự quyết, task 67 tiếp tục được rà frame 18–20 và ổn định kích thước 10 Track; bảy Track `gid=1, 7–12` Khôi yêu cầu giữ nguyên không thay đổi. Bản làm việc mới SHA-256 `ef2aae0164969d3523e01985bb2f19cbdd8122d9f20cf216801c23f70d1c062a`, bản gốc giữ nguyên. Van `gid=5` của STT5 được chọn theo kích thước Khôi/Quang, nhưng vẫn lệch 35,8% với Manh tại frame 16; các kết quả và giới hạn được ghi trong [biên bản task 67](report/qc/p2_5_kiem_tra_sau_cap_nhat.md), chưa coi là xác nhận của Manh hay nhóm.
+
+Tiếp theo, `gid=13/14` của STT5 được đặt theo kích thước P2 Giang ở frame 11, giữ đáy từng keyframe và không mất điểm thô nào đã nằm trong các box còn hiện. Kích thước frame 16 lệch với Manh lần lượt 11,5% và 14,0%, dưới ngưỡng 15%; vị trí/danh tính vẫn cần xác nhận vì box Manh có 0 điểm thô. Bản làm việc STT5 mới SHA-256 `9cbd5acc825e88af6e3b5d5b68650fb2c3efb61a23efd90423eddcb425eb750d`; gốc và bảy Track Khôi yêu cầu giữ không đổi.
+
+Sau rà tiếp PCD, kích thước `gid=16/17` của STT5 đã được điều chỉnh, không làm mất điểm thô đang nằm trong box ở frame 16–24; sai lệch kích thước frame 16 với Manh còn 12,4%/13,3%. Còn 3 cặp lệch kích thước quá 15% (`gid=2, 4, 5`) và hướng `gid=16` lệch 175,3°; các kết quả vẫn cần Manh xác nhận. Bản STT5 mới SHA-256 `05a04023e8921ee77e2cc25575a7092d7a65f3f6cba5c752cf000ac623487d7f`; bản gốc và bảy Track Khôi yêu cầu giữ không đổi.
+
+Tiếp tục rà Car `gid=2/4`: STT5 dùng dài 4,26 m cho `gid=2`, rộng 1,90 m cho `gid=4`; không mất điểm thô đang nằm trong các box còn hiện. Sai lệch kích thước frame 16 với Manh lần lượt là 14,8% và 14,6%. Còn `gid=5` lệch 35,8% về kích thước và `gid=16` lệch 175,3° về hướng; cần Manh đối chiếu. Bản STT5 mới SHA-256 `4ce831f603aa6154dc18386d3ee035c818acb34463e93952beca12c38bc803f6`; bản gốc và 7 Track Khôi yêu cầu giữ không đổi.
+
+### Ghép P2 theo yêu cầu chọn đa số
+
+Đã ghép năm bản P2 thành `nop_bai/p2/nhom.json` gồm 18 Track. Chọn bộ kích thước `gid=5` của STT1/2/5 và `gid=6` của STT1/2/3; bản cá nhân giữ nguyên. Bảy Track `gid=1, 7–12` giữ dữ liệu STT5 ở frame 16–24 theo lựa chọn Khôi. CSV so sánh đầu vào có 27 cảnh báo; các Track còn lại chưa được coi đã chốt đồng loạt vì thử kích thước đại diện làm mất điểm thô trong box. Xem [phân tích và giới hạn](report/qc/phan_tich_da_so_p2.md). Tự kiểm cấu trúc P2 báo 0 lỗi, 0 cảnh báo; cần tiếp tục rà ID và hình học trong CVAT.

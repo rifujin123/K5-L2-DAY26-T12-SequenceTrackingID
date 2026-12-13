@@ -139,3 +139,19 @@ Với `gid=6` của Giang, sau khi đồng bộ đủ ba kích thước theo fra
 Riêng `gid=4`, đáy box Quang ở z≈−1,570 m, đáy box Khôi ở z≈−1,751 m. Các điểm thấp trong vùng bán kính 4–6 m quanh xe có phân vị 5% khoảng −1,722 đến −1,730 m; điểm mặt đường thưa nên đây chỉ là gợi ý rà Side view, không phải phép đo mặt đường chắc chắn.
 
 **Trạng thái:** đã rà dữ liệu và cập nhật phần Khôi như trên; các Track của Giang có dao động kích thước vẫn cần Giang/QC xác nhận và xử lý. Chưa có xác nhận đã chuyển kết quả cho Giang/QC.
+
+## Cập nhật sau kết quả Giang và yêu cầu của Khôi
+
+Giang xác nhận bản `nop_bai/p2/3.json` SHA-256 `4fa24362450b7c15c9ac58c17441b0a76e7c36cd1816d250dd198e7cbac4558f` đã sửa các Track và cho biết `gid=3` tại frame 7 chỉ có 9 điểm thuộc xe. Theo yêu cầu, task Khôi đã đặt `Occluded=true` tại frame 7; thêm keyframe frame 8 để không kéo trạng thái này sang các frame sau trong task. Không thay đổi hình học xe.
+
+`gid=15` của Khôi được đặt 0,785605 × 0,643979 × 1,777236 m cho mọi keyframe. Frame 3–6 giữ cao độ đáy cũ; frame 7 đặt đáy z=−1,75 m theo kết quả Giang. Đếm điểm thô trong box mới ở frame 3–7 lần lượt là 33, 37, 36, 41 và 47; số điểm thô không xác nhận chúng đều thuộc người.
+
+Bản Khôi sau cập nhật là `nop_bai/p2/2.json`, SHA-256 `67a67f3a33a531f26a0dacfc1e5e83479fd415006c3415d0bab313d067cbdf61`. Giữ nguyên bản gốc và P2 của Giang. Đối chiếu frame 7: 17 `gid` chung, cùng lớp, không có cặp lệch kích thước quá 15%; `gid=3` của cả hai bật `Occluded`. Kích thước `gid=15` Giang là 0,780 × 0,660 × 1,740 m và Khôi là 0,786 × 0,644 × 1,777 m; hai box không trùng kích thước tuyệt đối. Frame 3 với Quang còn 9 cặp lệch quá 15%: `gid=4, 7, 8, 9, 10, 11, 13, 14, 17`.
+
+Kiểm tra lại cấu trúc bản Giang tại frame 7: 15 vật chung nằm trong Track đang hiện, còn `gid=10/11` là hai Shape riêng. Do đó 17 `gid` chung bao gồm cả Shape; chưa thể suy ra cả 17 vật có Track liên tục qua frame 7. Cần đối chiếu trạng thái hai vật với Giang trước khi đóng kiểm tra tracking.
+
+### Cập nhật `gid=12` frame 4
+
+Đã xem Track 233 (`gid=12`) trên task 65 tại frame 3, 4 và 5: hình chiếu frame 4 thưa hơn nhiều so với hai frame kề; phép đếm trước đó cho 3 điểm thô trong box. Theo yêu cầu Khôi tự quyết, tạm bật cờ Track `Occluded` tại frame 4, theo cách Giang xử lý cùng `gid` có 3 điểm thô ở frame 9. Frame 3/5 vẫn tắt cờ; hình học và các thuộc tính giữ nguyên. Chưa kết luận nguyên nhân thưa điểm hoặc chắc chắn toàn bộ 3 điểm thuộc người.
+
+Bản làm việc xuất lại SHA-256 `cd2f2ef2d1ef232a753f74e5be6a9c8f02dcc143ac6c26d2714d265655af2c19`; so sánh ngữ nghĩa với bản trước xác nhận chỉ cờ này thay đổi (thứ tự thuộc tính trong bản xuất có thể khác). Bản gốc `goc/2.json` vẫn có SHA-256 `fb49e80eeb9616dc71364903390286956802b69d10239b6aa254716308ed6966`.
